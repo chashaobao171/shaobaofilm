@@ -7,7 +7,7 @@ const taxonomyTree = {
     "icon": "🎭",
     "color": "#F87171",
     "description": "人性、情感与命运的长卷",
-    "count": 6606,
+    "count": 6625,
     "children": {
       "drama": {
         "id": "drama",
@@ -20,9 +20,9 @@ const taxonomyTree = {
           "生活"
         ],
         "mode": "any",
-        "count": 5159,
+        "count": 5172,
         "tagCounts": {
-          "剧情": 5156,
+          "剧情": 5169,
           "社会": 1,
           "青春": 1,
           "治愈": 1,
@@ -36,9 +36,9 @@ const taxonomyTree = {
           "爱情"
         ],
         "mode": "one",
-        "count": 1713,
+        "count": 1718,
         "tagCounts": {
-          "爱情": 1713
+          "爱情": 1718
         }
       },
       "crime": {
@@ -50,9 +50,9 @@ const taxonomyTree = {
           "复仇"
         ],
         "mode": "any",
-        "count": 1237,
+        "count": 1238,
         "tagCounts": {
-          "犯罪": 1235,
+          "犯罪": 1236,
           "黑帮": 1,
           "复仇": 1
         }
@@ -76,9 +76,9 @@ const taxonomyTree = {
           "家庭"
         ],
         "mode": "one",
-        "count": 564,
+        "count": 567,
         "tagCounts": {
-          "家庭": 564
+          "家庭": 567
         }
       },
       "bio": {
@@ -102,9 +102,9 @@ const taxonomyTree = {
           "历史"
         ],
         "mode": "one",
-        "count": 386,
+        "count": 387,
         "tagCounts": {
-          "历史": 386
+          "历史": 387
         }
       },
       "war": {
@@ -114,9 +114,9 @@ const taxonomyTree = {
           "战争"
         ],
         "mode": "one",
-        "count": 315,
+        "count": 317,
         "tagCounts": {
-          "战争": 315
+          "战争": 317
         }
       },
       "gay": {
@@ -178,7 +178,7 @@ const taxonomyTree = {
     "icon": "👻",
     "color": "#A78BFA",
     "description": "悬念、恐惧与心跳的极限",
-    "count": 1948,
+    "count": 1954,
     "children": {
       "susp": {
         "id": "susp",
@@ -188,9 +188,9 @@ const taxonomyTree = {
           "心理"
         ],
         "mode": "any",
-        "count": 731,
+        "count": 735,
         "tagCounts": {
-          "悬疑": 729,
+          "悬疑": 733,
           "心理": 2
         }
       },
@@ -201,9 +201,9 @@ const taxonomyTree = {
           "惊悚"
         ],
         "mode": "one",
-        "count": 1222,
+        "count": 1226,
         "tagCounts": {
-          "惊悚": 1222
+          "惊悚": 1226
         }
       },
       "fear": {
@@ -213,9 +213,9 @@ const taxonomyTree = {
           "恐怖"
         ],
         "mode": "one",
-        "count": 553,
+        "count": 555,
         "tagCounts": {
-          "恐怖": 553
+          "恐怖": 555
         }
       },
       "disaster": {
@@ -239,7 +239,7 @@ const taxonomyTree = {
     "icon": "💥",
     "color": "#FBBF24",
     "description": "肾上腺素飙升的冒险",
-    "count": 2077,
+    "count": 2081,
     "children": {
       "act": {
         "id": "act",
@@ -248,9 +248,9 @@ const taxonomyTree = {
           "动作"
         ],
         "mode": "one",
-        "count": 1482,
+        "count": 1484,
         "tagCounts": {
-          "动作": 1482
+          "动作": 1484
         }
       },
       "adv": {
@@ -261,9 +261,9 @@ const taxonomyTree = {
           "公路"
         ],
         "mode": "any",
-        "count": 906,
+        "count": 908,
         "tagCounts": {
-          "冒险": 905,
+          "冒险": 907,
           "公路": 1
         }
       },
@@ -300,7 +300,7 @@ const taxonomyTree = {
     "icon": "🚀",
     "color": "#5B8CFF",
     "description": "超越现实的想象世界",
-    "count": 1356,
+    "count": 1363,
     "children": {
       "scifi": {
         "id": "scifi",
@@ -310,9 +310,9 @@ const taxonomyTree = {
           "废土"
         ],
         "mode": "any",
-        "count": 650,
+        "count": 653,
         "tagCounts": {
-          "科幻": 649,
+          "科幻": 652,
           "废土": 1
         }
       },
@@ -324,9 +324,9 @@ const taxonomyTree = {
           "梦境"
         ],
         "mode": "any",
-        "count": 746,
+        "count": 750,
         "tagCounts": {
-          "奇幻": 745,
+          "奇幻": 749,
           "梦境": 1
         }
       },
@@ -338,10 +338,10 @@ const taxonomyTree = {
           "动作"
         ],
         "mode": "all",
-        "count": 303,
+        "count": 304,
         "tagCounts": {
-          "科幻": 649,
-          "动作": 1482
+          "科幻": 652,
+          "动作": 1484
         }
       },
       "scifi-thr": {
@@ -354,8 +354,8 @@ const taxonomyTree = {
         "mode": "all",
         "count": 146,
         "tagCounts": {
-          "科幻": 649,
-          "惊悚": 1222
+          "科幻": 652,
+          "惊悚": 1226
         }
       },
       "fant-adv": {
@@ -366,10 +366,10 @@ const taxonomyTree = {
           "冒险"
         ],
         "mode": "all",
-        "count": 234,
+        "count": 236,
         "tagCounts": {
-          "奇幻": 745,
-          "冒险": 905
+          "奇幻": 749,
+          "冒险": 907
         }
       },
       "fant-anim": {
@@ -380,10 +380,10 @@ const taxonomyTree = {
           "动画"
         ],
         "mode": "all",
-        "count": 238,
+        "count": 240,
         "tagCounts": {
-          "奇幻": 745,
-          "动画": 819
+          "奇幻": 749,
+          "动画": 823
         }
       }
     }
@@ -395,7 +395,7 @@ const taxonomyTree = {
     "icon": "😄",
     "color": "#34D399",
     "description": "欢笑与讽刺的艺术",
-    "count": 2366,
+    "count": 2373,
     "children": {
       "comedy": {
         "id": "comedy",
@@ -404,9 +404,9 @@ const taxonomyTree = {
           "喜剧"
         ],
         "mode": "one",
-        "count": 2366,
+        "count": 2373,
         "tagCounts": {
-          "喜剧": 2366
+          "喜剧": 2373
         }
       },
       "romcom": {
@@ -417,10 +417,10 @@ const taxonomyTree = {
           "爱情"
         ],
         "mode": "all",
-        "count": 639,
+        "count": 641,
         "tagCounts": {
-          "喜剧": 2366,
-          "爱情": 1713
+          "喜剧": 2373,
+          "爱情": 1718
         }
       },
       "anim-com": {
@@ -431,10 +431,10 @@ const taxonomyTree = {
           "动画"
         ],
         "mode": "all",
-        "count": 303,
+        "count": 306,
         "tagCounts": {
-          "喜剧": 2366,
-          "动画": 819
+          "喜剧": 2373,
+          "动画": 823
         }
       },
       "act-com": {
@@ -445,10 +445,10 @@ const taxonomyTree = {
           "动作"
         ],
         "mode": "all",
-        "count": 318,
+        "count": 319,
         "tagCounts": {
-          "喜剧": 2366,
-          "动作": 1482
+          "喜剧": 2373,
+          "动作": 1484
         }
       },
       "dramedy": {
@@ -459,10 +459,10 @@ const taxonomyTree = {
           "剧情"
         ],
         "mode": "all",
-        "count": 905,
+        "count": 906,
         "tagCounts": {
-          "喜剧": 2366,
-          "剧情": 5156
+          "喜剧": 2373,
+          "剧情": 5169
         }
       }
     }
@@ -474,7 +474,7 @@ const taxonomyTree = {
     "icon": "🎬",
     "color": "#FB923C",
     "description": "动画的无限可能",
-    "count": 819,
+    "count": 823,
     "children": {
       "anim": {
         "id": "anim",
@@ -483,9 +483,9 @@ const taxonomyTree = {
           "动画"
         ],
         "mode": "one",
-        "count": 819,
+        "count": 823,
         "tagCounts": {
-          "动画": 819
+          "动画": 823
         }
       },
       "fant-anim": {
@@ -496,10 +496,10 @@ const taxonomyTree = {
           "奇幻"
         ],
         "mode": "all",
-        "count": 238,
+        "count": 240,
         "tagCounts": {
-          "动画": 819,
-          "奇幻": 745
+          "动画": 823,
+          "奇幻": 749
         }
       },
       "adv-anim": {
@@ -510,10 +510,10 @@ const taxonomyTree = {
           "冒险"
         ],
         "mode": "all",
-        "count": 297,
+        "count": 299,
         "tagCounts": {
-          "动画": 819,
-          "冒险": 905
+          "动画": 823,
+          "冒险": 907
         }
       },
       "com-anim": {
@@ -524,10 +524,10 @@ const taxonomyTree = {
           "喜剧"
         ],
         "mode": "all",
-        "count": 303,
+        "count": 306,
         "tagCounts": {
-          "动画": 819,
-          "喜剧": 2366
+          "动画": 823,
+          "喜剧": 2373
         }
       },
       "fam-anim": {
@@ -538,10 +538,10 @@ const taxonomyTree = {
           "家庭"
         ],
         "mode": "all",
-        "count": 219,
+        "count": 222,
         "tagCounts": {
-          "动画": 819,
-          "家庭": 564
+          "动画": 823,
+          "家庭": 567
         }
       },
       "kid-anim": {
@@ -554,7 +554,7 @@ const taxonomyTree = {
         "mode": "all",
         "count": 12,
         "tagCounts": {
-          "动画": 819,
+          "动画": 823,
           "儿童": 42
         }
       }
@@ -675,7 +675,7 @@ const taxonomyTree = {
     "icon": "📹",
     "color": "#94A3B8",
     "description": "真实世界的影像记录",
-    "count": 339,
+    "count": 340,
     "children": {
       "doc": {
         "id": "doc",
@@ -684,9 +684,9 @@ const taxonomyTree = {
           "纪录片"
         ],
         "mode": "one",
-        "count": 339,
+        "count": 340,
         "tagCounts": {
-          "纪录片": 339
+          "纪录片": 340
         }
       }
     }
@@ -694,10 +694,10 @@ const taxonomyTree = {
 };
 
 const taxonomyMeta = {
-  "films": 8836,
+  "films": 8861,
   "categories": 9,
   "subcategories": 44,
-  "updated": "2026-11-23"
+  "updated": "2026-11-30"
 };
 
 // 导出
