@@ -31,6 +31,7 @@
   --shadow-lg: 0 28px 70px rgba(48, 36, 22, 0.18);
   --radius: 16px;
   --radius-lg: 24px;
+  --wubi-row-h: clamp(28px, 3.4vh, 42px);
   --font-ui: "Inter", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
 }
@@ -967,7 +968,7 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: clamp(28px, 3.4vh, 42px);
+  min-height: var(--wubi-row-h);
   border-radius: 6px;
   color: var(--ink);
   font-size: clamp(16px, 1.4vw, 21px);
@@ -995,9 +996,10 @@ kbd {
 /* 输入区与对照区同宽同列，打出的字逐字落在上方对应字的下方 */
 .wubi-input-wrap {
   position: relative;
-  flex: 1 1 auto;
+  flex: 0 0 auto;
+  height: calc(var(--wubi-row-h) * 5);
   min-height: 0;
-  margin: 0 14px 14px;
+  margin: 0 14px;
   border-radius: 10px;
   background: #fffdfa;
   box-shadow: inset 0 0 0 1px var(--line);
@@ -1044,7 +1046,7 @@ kbd {
   caret-color: transparent;
   font-family: var(--font-ui);
   font-size: clamp(16px, 1.5vw, 21px);
-  line-height: 1.95;
+  line-height: var(--wubi-row-h);
   resize: none;
   outline: none;
   cursor: text;
@@ -1053,6 +1055,305 @@ kbd {
 .wubi-input::placeholder { color: transparent; }
 
 .wubi-input::selection { background: rgba(232, 121, 30, 0.18); }
+
+/* 输入区标题右侧：当前字 + 五笔按键提示 */
+.wubi-head-main {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 2px;
+}
+
+.wubi-head-main p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.wubi-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 26px;
+  padding: 3px 8px 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+  white-space: nowrap;
+}
+
+.wubi-current-label {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.wubi-current-char {
+  min-width: 1em;
+  color: var(--accent-deep);
+  font-size: 15px;
+  line-height: 1;
+  text-align: center;
+}
+
+.wubi-current-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.wubi-hint-key {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 26px;
+  height: 30px;
+  padding: 2px 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  line-height: 1;
+  opacity: 1;
+}
+
+.wubi-hint-letter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wubi-hint-root {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.wubi-hint-key.is-ident {
+  min-width: 34px;
+  border-style: dashed;
+}
+
+.wubi-hint-key.is-ident .wubi-hint-root,
+.wubi-hint-key.is-pad .wubi-hint-root {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: -0.02em;
+}
+
+.wubi-hint-key.is-done {
+  border-color: rgba(47, 143, 104, 0.35);
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.wubi-hint-key.is-done .wubi-hint-root {
+  color: var(--ok);
+  opacity: 0.72;
+}
+
+.wubi-hint-key.is-next {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(232, 121, 30, 0.24);
+}
+
+.wubi-hint-key.is-next .wubi-hint-root {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.wubi-hint-note {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+/* 输入区下方：五笔字根模拟键盘 */
+.wubi-keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 10px 14px 14px;
+  padding: 8px 10px 10px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+
+.wubi-kb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2px;
+}
+
+.wubi-kb-title {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.wubi-kb-zones {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wubi-kb-zones span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.wubi-kb-zones i {
+  width: 9px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--zone-color);
+}
+
+[data-zone="heng"] { --zone-color: #e8791e; }
+[data-zone="shu"] { --zone-color: #3f8f6b; }
+[data-zone="pie"] { --zone-color: #4a7fb5; }
+[data-zone="na"] { --zone-color: #8f6bb5; }
+[data-zone="zhe"] { --zone-color: #c25b5b; }
+[data-zone="blank"] { --zone-color: transparent; }
+
+.wubi-kb-rows {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(4px, 0.7vh, 7px);
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 900px;
+  min-height: 0;
+  margin: 0 auto;
+  --kb-gap: clamp(4px, 0.5vw, 7px);
+}
+
+.wubi-kb-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--kb-gap);
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 72px;
+}
+
+.wubi-key {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 calc((100% - 9 * var(--kb-gap)) / 10);
+  height: 100%;
+  min-height: 30px;
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line), 0 1px 0 rgba(61, 47, 30, 0.04);
+  overflow: hidden;
+  transition: background 0.14s, box-shadow 0.14s;
+}
+
+.wubi-key::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--zone-color);
+  opacity: 0.55;
+}
+
+.wubi-key-letter {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wubi-key-roots {
+  padding: 11px 3px 3px;
+  color: var(--ink-soft);
+  font-size: clamp(9px, 0.72vw, 12px);
+  line-height: 1.25;
+  text-align: center;
+  word-break: break-all;
+}
+
+.wubi-key.is-hint {
+  background: #fff7ee;
+  box-shadow: inset 0 0 0 1.5px rgba(232, 121, 30, 0.55);
+}
+
+.wubi-key.is-done {
+  background: var(--ok-soft);
+  box-shadow: inset 0 0 0 1px rgba(47, 143, 104, 0.42);
+}
+
+.wubi-key.is-next {
+  background: var(--accent);
+  box-shadow: 0 6px 14px rgba(232, 121, 30, 0.28);
+}
+
+.wubi-key.is-next .wubi-key-letter,
+.wubi-key.is-next .wubi-key-roots {
+  color: #fff;
+}
+
+/* 矮屏时压缩键盘，优先保证三行键位完整可见 */
+@media (max-height: 720px) {
+  :root {
+    --wubi-row-h: clamp(22px, 3.4vh, 34px);
+  }
+
+  .wubi-keyboard {
+    gap: 5px;
+    margin: 8px 14px 12px;
+    padding: 6px 8px 8px;
+  }
+
+  .wubi-kb-head { display: none; }
+
+  .wubi-kb-rows { gap: 4px; }
+
+  .wubi-kb-row { max-height: none; }
+
+  .wubi-key {
+    min-height: 0;
+    border-radius: 6px;
+  }
+
+  .wubi-key-roots {
+    padding: 9px 2px 2px;
+    font-size: 9px;
+    line-height: 1.15;
+  }
+
+  .wubi-key-letter { font-size: 8px; }
+}
 
 .pause-layer {
   position: absolute;

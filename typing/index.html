@@ -189,8 +189,13 @@
 
           <section class="panel input-panel is-hidden" id="wubi-input-panel">
             <header class="panel-head">
-              <div>
+              <div class="wubi-head-main">
                 <h2>输入区</h2>
+                <div class="wubi-current is-hidden" id="wubi-current">
+                  <span class="wubi-current-label" id="wubi-current-label">当前字</span>
+                  <strong class="wubi-current-char" id="wubi-current-char">—</strong>
+                  <span class="wubi-current-keys" id="wubi-current-keys"></span>
+                </div>
                 <p id="wubi-input-hint">在下方直接用五笔输入法跟打</p>
               </div>
               <span class="pill pill-status" id="wubi-status-pill">准备中</span>
@@ -199,6 +204,7 @@
               <div class="wubi-typed" id="wubi-typed" aria-hidden="true"></div>
               <textarea class="wubi-input" id="wubi-input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="点击这里，用五笔输入法开始跟打"></textarea>
             </div>
+            <div class="wubi-keyboard" id="wubi-keyboard" aria-hidden="true"></div>
           </section>
 
           <div class="pause-layer is-hidden" id="pause-layer">
@@ -292,6 +298,8 @@
   </div>
 
   <script src="wubi-data.js"></script>
+  <script src="wubi-decomp.js"></script>
+  <script src="wubi-phrases.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

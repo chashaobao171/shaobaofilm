@@ -19,6 +19,40 @@
   const WUBI_COLUMN_MIN = 32;
   const WUBI_ARTICLE_CHARS = 2000;
   const WUBI_MAX_CHARS = 20000;
+  /* 五笔 86 版字根键盘：三行物理键位 + 每键代表字根 */
+  const WUBI_KEY_ROWS = [
+    ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
+    ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
+    ['Z', 'X', 'C', 'V', 'B', 'N', 'M'],
+  ];
+  const WUBI_KEY_INFO = {
+    Q: { zone: 'pie', roots: ['金', '钅', '勺', '鱼', '犭', '儿', '夕'], mnemonic: '金勺缺点无尾鱼，犬旁留儿一点夕，氏无七（妻）' },
+    W: { zone: 'pie', roots: ['人', '亻', '八', '癸'], mnemonic: '人和八，三四里' },
+    E: { zone: 'pie', roots: ['月', '彡', '乃', '用', '豕', '衣'], mnemonic: '月彡（衫）乃用家衣底' },
+    R: { zone: 'pie', roots: ['白', '手', '扌', '斤'], mnemonic: '白手看头三二斤' },
+    T: { zone: 'pie', roots: ['禾', '竹', '丿', '彳', '攵', '夂'], mnemonic: '禾竹一撇双人立，反文条头共三一' },
+    Y: { zone: 'na', roots: ['言', '讠', '文', '方', '广', '亠', '丶'], mnemonic: '言文方广在四一，高头一捺谁人去' },
+    U: { zone: 'na', roots: ['立', '辛', '丬', '冫', '六', '门', '疒'], mnemonic: '立辛两点六门疒' },
+    I: { zone: 'na', roots: ['水', '氵', '兴', '小', '丷'], mnemonic: '水旁兴头小倒立' },
+    O: { zone: 'na', roots: ['火', '业', '灬', '米'], mnemonic: '火业头，四点米' },
+    P: { zone: 'na', roots: ['之', '辶', '宀', '冖', '礻', '衤'], mnemonic: '之宝盖，摘礻（示）衤（衣）' },
+    A: { zone: 'heng', roots: ['工', '戈', '艹', '匚', '七'], mnemonic: '工戈草头右框七' },
+    S: { zone: 'heng', roots: ['木', '丁', '西'], mnemonic: '木丁西' },
+    D: { zone: 'heng', roots: ['大', '犬', '三', '羊', '古', '石', '厂'], mnemonic: '大犬三羊古石厂' },
+    F: { zone: 'heng', roots: ['土', '士', '二', '干', '十', '寸', '雨'], mnemonic: '土士二干十寸雨' },
+    G: { zone: 'heng', roots: ['王', '旁', '青', '头', '戋', '五', '一'], mnemonic: '王旁青头戋（兼）五一' },
+    H: { zone: 'shu', roots: ['目', '具', '上', '止', '卜', '虎', '皮'], mnemonic: '目具上止卜虎皮' },
+    J: { zone: 'shu', roots: ['日', '早', '刂', '虫'], mnemonic: '日早两竖与虫依' },
+    K: { zone: 'shu', roots: ['口', '川'], mnemonic: '口与川，字根稀' },
+    L: { zone: 'shu', roots: ['田', '甲', '囗', '四', '车', '力'], mnemonic: '田甲方框四车力' },
+    M: { zone: 'shu', roots: ['山', '由', '贝', '冂', '几'], mnemonic: '山由贝，下框几' },
+    Z: { zone: 'blank', roots: [], mnemonic: '万能键，可代替任一字根' },
+    X: { zone: 'zhe', roots: ['纟', '幺', '弓', '匕', '母'], mnemonic: '慈母无心弓和匕，幼无力' },
+    C: { zone: 'zhe', roots: ['又', '巴', '马', '厶'], mnemonic: '又巴马，丢矢矣' },
+    V: { zone: 'zhe', roots: ['女', '刀', '九', '臼', '彐'], mnemonic: '女刀九臼山朝西' },
+    B: { zone: 'zhe', roots: ['子', '耳', '阝', '了', '也', '凵'], mnemonic: '子耳了也框向上' },
+    N: { zone: 'zhe', roots: ['已', '己', '巳', '尸', '心', '忄', '羽'], mnemonic: '已半巳满不出己，左框折尸心和羽' },
+  };
   const LS = {
     settings: 'shaobao.settings.v1',
     lastNumber: 'shaobao.number.last.v1',
@@ -77,6 +111,11 @@
     wubiReference: $('#wubi-reference'),
     wubiInput: $('#wubi-input'),
     wubiTyped: $('#wubi-typed'),
+    wubiKeyboard: $('#wubi-keyboard'),
+    wubiCurrent: $('#wubi-current'),
+    wubiCurrentLabel: $('#wubi-current-label'),
+    wubiCurrentChar: $('#wubi-current-char'),
+    wubiCurrentKeys: $('#wubi-current-keys'),
     wubiInputHint: $('#wubi-input-hint'),
     wubiStatusPill: $('#wubi-status-pill'),
     wubiSourcePill: $('#wubi-source-pill'),
@@ -374,6 +413,191 @@
     els.wubiTyped.replaceChildren(fragment);
   }
 
+  /* 读取单字拆分：返回 { code, roots }，数据形如 "NYWY|乛丶人识" */
+  function wubiDecompOf(char) {
+    const raw = (window.WUBI_DECOMP || {})[char];
+    if (!raw) return null;
+    const parts = String(raw).split('|');
+    if (parts.length !== 2 || !parts[0]) return null;
+    const roots = [...parts[1]];
+    if (roots.length !== parts[0].length) return null;
+    return { code: parts[0].toUpperCase(), roots };
+  }
+
+  /* 提示优先匹配词组：从当前字起找最长的 2-4 字词组 */
+  function wubiPhraseAt(index) {
+    const text = wubiPageText();
+    const phrases = window.WUBI_PHRASES || {};
+    for (let length = 4; length >= 2; length -= 1) {
+      const word = text.slice(index, index + length);
+      if ([...word].length !== length) continue;
+      const code = phrases[word];
+      if (code) return { word, code: String(code).toUpperCase() };
+    }
+    return null;
+  }
+
+  /* 按五笔词组取码规则，把各字实际字根拼成逐键提示 */
+  function wubiPhraseRoots(word, code) {
+    const chars = [...word];
+    const roots = [];
+    const take = (char, count) => {
+      const decomp = wubiDecompOf(char);
+      for (let i = 0; i < count; i += 1) {
+        const letter = code[roots.length];
+        let root = decomp && decomp.roots[i] ? decomp.roots[i] : '';
+        if (!root) {
+          const info = WUBI_KEY_INFO[letter];
+          root = info && info.roots.length ? info.roots[0] : '';
+        }
+        roots.push(root);
+      }
+    };
+    if (chars.length === 2) {
+      take(chars[0], 2);
+      take(chars[1], 2);
+    } else if (chars.length === 3) {
+      take(chars[0], 1);
+      take(chars[1], 1);
+      take(chars[2], 2);
+    } else if (chars.length === 4) {
+      chars.forEach((char) => take(char, 1));
+    } else if (chars.length > 4) {
+      take(chars[0], 1);
+      take(chars[1], 1);
+      take(chars[2], 1);
+      take(chars[chars.length - 1], 1);
+    }
+    return roots.slice(0, code.length);
+  }
+
+  function initWubiKeyboard() {
+    if (!els.wubiKeyboard) return;
+    const head = document.createElement('div');
+    head.className = 'wubi-kb-head';
+    head.innerHTML = [
+      '<span class="wubi-kb-title">五笔字根键盘 · 86 版</span>',
+      '<span class="wubi-kb-zones">',
+      '<span data-zone="heng"><i></i>横</span>',
+      '<span data-zone="shu"><i></i>竖</span>',
+      '<span data-zone="pie"><i></i>撇</span>',
+      '<span data-zone="na"><i></i>捺</span>',
+      '<span data-zone="zhe"><i></i>折</span>',
+      '</span>',
+    ].join('');
+
+    const rows = document.createElement('div');
+    rows.className = 'wubi-kb-rows';
+    WUBI_KEY_ROWS.forEach((letters) => {
+      const row = document.createElement('div');
+      row.className = 'wubi-kb-row';
+      letters.forEach((letter) => {
+        const info = WUBI_KEY_INFO[letter];
+        const key = document.createElement('div');
+        key.className = 'wubi-key';
+        key.dataset.key = letter;
+        key.dataset.zone = info.zone;
+        key.title = `${letter} · ${info.mnemonic}`;
+        const label = document.createElement('span');
+        label.className = 'wubi-key-letter';
+        label.textContent = letter;
+        const roots = document.createElement('span');
+        roots.className = 'wubi-key-roots';
+        roots.textContent = info.roots.length ? info.roots.join(' ') : '万能键';
+        key.append(label, roots);
+        row.appendChild(key);
+      });
+      rows.appendChild(row);
+    });
+    els.wubiKeyboard.replaceChildren(head, rows);
+  }
+
+  function updateWubiKeyboardHighlight(code, typedKeys) {
+    if (!els.wubiKeyboard) return;
+    const next = code[typedKeys.length] || '';
+    const done = new Set(code.slice(0, typedKeys.length).split(''));
+    $$('.wubi-key', els.wubiKeyboard).forEach((key) => {
+      const letter = key.dataset.key;
+      key.classList.toggle('is-hint', !!code && code.includes(letter));
+      key.classList.toggle('is-done', done.has(letter));
+      key.classList.toggle('is-next', letter === next);
+    });
+  }
+
+  /* 输入区标题右侧展示当前字的五笔全码，并在字根键盘上同步高亮 */
+  function renderWubiHint() {
+    if (!els.wubiCurrent || !els.wubiCurrentChar || !els.wubiCurrentKeys) return;
+    const session = state.session;
+    if (!isWubi() || !session || session.status === 'finished') {
+      els.wubiCurrent.classList.add('is-hidden');
+      updateWubiKeyboardHighlight('', '');
+      return;
+    }
+
+    const expected = wubiPageText();
+    const typed = wubiPageTyped();
+    const char = typed.length < expected.length ? expected[typed.length] : '';
+    const phrase = char ? wubiPhraseAt(typed.length) : null;
+    const decomp = char ? wubiDecompOf(char) : null;
+    const display = phrase ? phrase.word : char;
+    const code = phrase ? phrase.code : decomp ? decomp.code : '';
+    const roots = phrase ? wubiPhraseRoots(phrase.word, phrase.code) : null;
+    const composition = state.wubiComposing ? String(state.wubiComposition || '').toUpperCase() : '';
+    const typedKeys = /^[A-Z]+$/.test(composition) && code.startsWith(composition) ? composition : '';
+
+    els.wubiCurrent.classList.toggle('is-hidden', !display);
+    els.wubiCurrentLabel.textContent = phrase ? '当前词' : '当前字';
+    els.wubiCurrentChar.textContent = display || '—';
+
+    const singleStroke = !phrase && '一丨丿丶乙'.includes(char);
+    const fragment = document.createDocumentFragment();
+    if (code) {
+      code.split('').forEach((letter, index) => {
+        const key = document.createElement('kbd');
+        key.className = 'wubi-hint-key';
+
+        const info = WUBI_KEY_INFO[letter];
+        let root = roots ? roots[index] : decomp && decomp.roots[index] ? decomp.roots[index] : '';
+        let kind = '';
+        if (root === '识') {
+          root = '识别';
+          kind = 'ident';
+        } else if (singleStroke && root === '囗') {
+          root = '补';
+          kind = 'pad';
+        } else if (!root) {
+          root = info && info.roots.length ? info.roots[0] : '万';
+        }
+        key.title = kind === 'ident'
+          ? `${letter} · 末笔识别码`
+          : kind === 'pad'
+            ? `${letter} · 单笔画补码`
+            : `${letter} · ${root}`;
+        if (kind) key.classList.add(`is-${kind}`);
+
+        const letterEl = document.createElement('span');
+        letterEl.className = 'wubi-hint-letter';
+        letterEl.textContent = letter;
+
+        const rootEl = document.createElement('span');
+        rootEl.className = 'wubi-hint-root';
+        rootEl.textContent = root;
+        key.append(letterEl, rootEl);
+
+        if (typedKeys && index < typedKeys.length) key.classList.add('is-done');
+        else if (index === typedKeys.length) key.classList.add('is-next');
+        fragment.appendChild(key);
+      });
+    } else if (char) {
+      const note = document.createElement('span');
+      note.className = 'wubi-hint-note';
+      note.textContent = /[\u3400-\u9fff]/.test(char) ? '未收录编码' : '直接输入';
+      fragment.appendChild(note);
+    }
+    els.wubiCurrentKeys.replaceChildren(fragment);
+    updateWubiKeyboardHighlight(code, typedKeys);
+  }
+
   function renderWubiPage() {
     if (!isWubi()) return;
     const expected = wubiPageText();
@@ -394,6 +618,7 @@
 
     els.wubiReference.replaceChildren(fragment);
     renderWubiTyped(expected, typed);
+    renderWubiHint();
     /* 输入法拼写过程中不要回写输入框，否则会打断候选 */
     if (!state.wubiComposing && els.wubiInput.value !== typed) els.wubiInput.value = typed;
     setText(els.wubiSourcePill, state.session.sourceLabel);
@@ -2090,6 +2315,7 @@
     }
     updateHomeStats();
     initWubiArticleOptions();
+    initWubiKeyboard();
     bindEvents();
 
     els.app.dataset.status = 'home';
