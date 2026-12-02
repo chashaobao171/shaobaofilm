@@ -18,6 +18,8 @@ const MAX_PER_TAG = parseInt(process.env.DOUBAN_MAX_PER_TAG || '20', 10);
 const MAX_TOTAL = parseInt(process.env.DOUBAN_MAX_TOTAL || '40', 10);
 const MIN_DURATION = parseInt(process.env.DOUBAN_MIN_DURATION || '60', 10);
 const REQUEST_GAP = parseInt(process.env.DOUBAN_REQUEST_GAP || '350', 10);
+// 入库评分门槛：全站约定只收 6.5 分以上；无评分同样视为不合格
+const MIN_RATING = parseFloat(process.env.DOUBAN_MIN_RATING || '6.5');
 
 // 高分补全：每页 100 条，默认扫 5 页（约 500 部），单次最多补 30 部，避免一次涌入过多
 const TOP_PAGE_SIZE = 100;
@@ -72,13 +74,14 @@ function loadExisting() {
   if (!m) throw new Error('Cannot parse films-data.js');
   const data = eval('(' + m[1] + ')');
   const doubanIds = new Set();
-  const keys = new Set();
+  const nonTmdbKeys = new Set();
   data.films.forEach(f => {
     if (f.doubanId !== null && f.doubanId !== undefined) doubanIds.add(String(f.doubanId));
     if (f.id && /^\d+$/.test(String(f.id))) doubanIds.add(String(f.id));
-    if (f.t) keys.add(filmKey(f.t, f.y));
+    // 库内同名片是 TMDB 条目时仍允许豆瓣发现，交给合并脚本用豆瓣条目替换
+    if (f.t && f.source !== 'tmdb') nonTmdbKeys.add(filmKey(f.t, f.y));
   });
-  return {films: data.films, doubanIds, keys};
+  return {films: data.films, doubanIds, nonTmdbKeys};
 }
 
 async function fetchList(tag) {
@@ -271,7 +274,7 @@ async function downloadPoster(id, url) {
 
   const newFilms = [];
   const addedKeys = new Set();
-  let skippedKnown = 0, skippedTv = 0, skippedShort = 0, skippedBad = 0, skippedUnreleased = 0;
+  let skippedKnown = 0, skippedTv = 0, skippedShort = 0, skippedBad = 0, skippedUnreleased = 0, skippedLow = 0;
 
   for (const c of queue) {
     if (existing.doubanIds.has(c.id)) { skippedKnown++; continue; }
@@ -280,6 +283,14 @@ async function downloadPoster(id, url) {
     await sleep(REQUEST_GAP);
     if (!d || !d.title || !d.year) { skippedBad++; continue; }
     if (d.isTv || (d.subtype && d.subtype !== 'movie')) { skippedTv++; continue; }
+
+    // 评分门槛：只收 MIN_RATING 以上；空评分/0 分一律跳过
+    const rateNum = parseFloat(d.rate);
+    if (!Number.isFinite(rateNum) || rateNum < MIN_RATING) {
+      console.log(`Skip low-rated: ${d.title} (${d.year}) ${d.rate || '无评分'}`);
+      skippedLow++;
+      continue;
+    }
 
     const durText = d.durations[0] || '';
     const duration = parseInt(String(durText).replace(/[^\d]/g, ''), 10) || 0;
@@ -292,7 +303,7 @@ async function downloadPoster(id, url) {
     if (rd && rd > new Date().toISOString().slice(0, 10)) { skippedUnreleased++; continue; }
 
     const key = filmKey(d.title, d.year);
-    if (existing.keys.has(key) || addedKeys.has(key)) { skippedKnown++; continue; }
+    if (existing.nonTmdbKeys.has(key) || addedKeys.has(key)) { skippedKnown++; continue; }
 
     const poster = await downloadPoster(d.id, d.cover);
     await sleep(REQUEST_GAP);
@@ -330,8 +341,9 @@ async function downloadPoster(id, url) {
       count: newFilms.length,
       films: newFilms
     }, null, 1));
-  } else if (fs.existsSync(OUTPUT)) {
-    fs.unlinkSync(OUTPUT);
+  } else {
+    // 写稳定的空结果而不是删除文件：避免工作流把上一轮旧数据再次合并进库
+    fs.writeFileSync(OUTPUT, JSON.stringify({source: 'douban', count: 0, films: []}, null, 1));
   }
 
   console.log('\n=== Summary ===');
@@ -341,6 +353,7 @@ async function downloadPoster(id, url) {
   console.log(`Skipped (short): ${skippedShort}`);
   console.log(`Skipped (bad data): ${skippedBad}`);
   console.log(`Skipped (unreleased): ${skippedUnreleased}`);
+  console.log(`Skipped (low-rated < ${MIN_RATING}): ${skippedLow}`);
 })().catch(e => {
   console.error('豆瓣发现脚本异常:', e && e.stack || e);
   process.exit(1);

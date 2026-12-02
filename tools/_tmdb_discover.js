@@ -10,39 +10,45 @@
 
 const fs = require('fs');
 const https = require('https');
+const {prep, sameFilm} = require('./_film_match');
 
 const API_KEY = process.env.TMDB_API_KEY;
 const BASE_URL = 'https://api.themoviedb.org/3';
 const IMAGE_BASE = 'https://image.tmdb.org/t/p/w500';
 
 // ===== 拉取门槛（可用环境变量覆盖）=====
-const MIN_RATING = parseFloat(process.env.TMDB_MIN_RATING || '7.0'); // 最低 TMDB 评分
+// 全站约定：只收 6.5 分以上；无评分/0 分同样不合格
+const MIN_RATING = parseFloat(process.env.TMDB_MIN_RATING || '6.5'); // 最低 TMDB 评分
 const MIN_VOTES = parseInt(process.env.TMDB_MIN_VOTES || '100', 10); // 最低评价人数
 
-// 院线新片通道：刚上映的影片票数天然很少，用独立门槛，避免被热门榜门槛挡掉
-const NEW_MIN_RATING = parseFloat(process.env.TMDB_NEW_MIN_RATING || '5.0');
+// 院线新片通道：票数门槛可放宽，但评分仍须达到 6.5 分
+const NEW_MIN_RATING = parseFloat(process.env.TMDB_NEW_MIN_RATING || '6.5');
 const NEW_MIN_VOTES = parseInt(process.env.TMDB_NEW_MIN_VOTES || '0', 10);
 const NEW_MAX = parseInt(process.env.TMDB_NEW_MAX || '20', 10);
 
-// 标题归一化 + 去重键（跨来源按 片名|年份 判重）
-function normTitle(t) {
-  return String(t || '').trim().toLowerCase().replace(/\s+/g, ' ');
-}
-function filmKey(t, y) {
-  return `${normTitle(t)}|${y === null || y === undefined || y === '' ? '' : Number(y)}`;
-}
 // 是否达到拉取门槛（评分 + 票数双达标）
 function passesThreshold(film) {
   const rating = Number(film.vote_average) || 0;
   const votes = Number(film.vote_count) || 0;
   return rating >= MIN_RATING && votes >= MIN_VOTES;
 }
-// 新片门槛：尚无评分（0 票）也收录；有评分时按较低门槛过滤
+// 新片门槛：票数可放宽，但评分必须达标（0 票的待映片不再自动放行）
 function passesNewReleaseThreshold(film) {
   const rating = Number(film.vote_average) || 0;
   const votes = Number(film.vote_count) || 0;
-  if (votes === 0) return true;
   return rating >= NEW_MIN_RATING && votes >= NEW_MIN_VOTES;
+}
+
+// 把 TMDB 列表项转成匹配模块可识别的影片形状（详情拉取前先做一次粗筛）
+function listFilm(film) {
+  return {
+    t: film.title,
+    e: film.original_title,
+    y: film.release_date ? parseInt(film.release_date.slice(0, 4), 10) : null,
+    d: '',
+    id: `tmdb${film.id}`,
+    tmdbId: film.id
+  };
 }
 
 // Load existing films data
@@ -185,40 +191,22 @@ async function main() {
   
   const existingData = loadExistingFilms();
 
-  // 建立多重去重索引：库内 id / 库内 tmdbId / 库内 片名|年份
-  const existingIds = new Set();
-  const existingTmdbIds = new Set();
-  const existingKeys = new Set();
-  existingData.films.forEach(f => {
-    if (f.id) existingIds.add(f.id);
-    if (f.tmdbId !== null && f.tmdbId !== undefined) existingTmdbIds.add(Number(f.tmdbId));
-    if (f.t) existingKeys.add(filmKey(f.t, f.y));
-  });
-
+  // 跨来源判重：id / tmdbId / doubanId / 片名+年份 / 原始片名 / 导演组合
+  // 预处理一次库内数据，之后每个候选线性比对（库容 8k+，单次发现候选 < 100，足够快）
+  const existingPrepared = existingData.films.map(prep);
   const newFilms = [];
-  const newIds = new Set();
-  const newTmdbIds = new Set();
-  const newKeys = new Set();
+  const newPrepared = [];
   const collections = new Set();
   let skippedDup = 0;
   let skippedLow = 0;
   let skippedNewLow = 0;
   let skippedUnreleased = 0;
 
-  // 统一判重：命中「库内已有」或「本次已加入」任一维度即视为重复
-  const isDuplicate = (filmId, tmdbId, title, year) => {
-    if (filmId && (existingIds.has(filmId) || newIds.has(filmId))) return true;
-    if (tmdbId !== null && tmdbId !== undefined &&
-        (existingTmdbIds.has(Number(tmdbId)) || newTmdbIds.has(Number(tmdbId)))) return true;
-    const key = filmKey(title, year);
-    if (key && key !== '|' && (existingKeys.has(key) || newKeys.has(key))) return true;
-    return false;
+  const isDuplicate = (film) => {
+    const p = prep(film);
+    return existingPrepared.some(x => sameFilm(p, x)) || newPrepared.some(x => sameFilm(p, x));
   };
-  const remember = (film) => {
-    if (film.id) newIds.add(film.id);
-    if (film.tmdbId !== null && film.tmdbId !== undefined) newTmdbIds.add(Number(film.tmdbId));
-    if (film.t) newKeys.add(filmKey(film.t, film.y));
-  };
+  const remember = (film) => newPrepared.push(prep(film));
   
   // Step 1: Discover trending films
   console.log('Fetching trending films...');
@@ -235,10 +223,9 @@ async function main() {
   for (const film of trending.results.slice(0, 20)) {
     await new Promise(resolve => setTimeout(resolve, 100)); // Rate limiting
     
-    const tmdbId = `tmdb${film.id}`;
     const year = film.release_date ? parseInt(film.release_date.split('-')[0]) : null;
 
-    if (isDuplicate(tmdbId, film.id, film.title, year)) {
+    if (isDuplicate(listFilm(film))) {
       console.log(`Skip duplicate: ${film.title}`);
       skippedDup++;
       continue;
@@ -257,6 +244,11 @@ async function main() {
     try {
       const details = await getFilmDetails(film.id);
       const converted = convertTMDBFilm(film, details);
+      if (isDuplicate(converted)) {
+        console.log(`Skip duplicate (details): ${film.title}`);
+        skippedDup++;
+        continue;
+      }
       newFilms.push(converted);
       remember(converted);
       
@@ -285,10 +277,9 @@ async function main() {
   for (const film of popular.results.slice(0, 20)) {
     await new Promise(resolve => setTimeout(resolve, 100)); // Rate limiting
     
-    const tmdbId = `tmdb${film.id}`;
     const year = film.release_date ? parseInt(film.release_date.split('-')[0]) : null;
 
-    if (isDuplicate(tmdbId, film.id, film.title, year)) {
+    if (isDuplicate(listFilm(film))) {
       console.log(`Skip duplicate: ${film.title}`);
       skippedDup++;
       continue;
@@ -307,6 +298,11 @@ async function main() {
     try {
       const details = await getFilmDetails(film.id);
       const converted = convertTMDBFilm(film, details);
+      if (isDuplicate(converted)) {
+        console.log(`Skip duplicate (details): ${film.title}`);
+        skippedDup++;
+        continue;
+      }
       newFilms.push(converted);
       remember(converted);
       
@@ -329,10 +325,9 @@ async function main() {
   for (const film of nowPlaying.slice(0, NEW_MAX)) {
     await new Promise(resolve => setTimeout(resolve, 100)); // Rate limiting
 
-    const tmdbId = `tmdb${film.id}`;
     const year = film.release_date ? parseInt(film.release_date.split('-')[0]) : null;
 
-    if (isDuplicate(tmdbId, film.id, film.title, year)) {
+    if (isDuplicate(listFilm(film))) {
       console.log(`Skip duplicate: ${film.title}`);
       skippedDup++;
       continue;
@@ -351,6 +346,11 @@ async function main() {
     try {
       const details = await getFilmDetails(film.id);
       const converted = convertTMDBFilm(film, details);
+      if (isDuplicate(converted)) {
+        console.log(`Skip duplicate (details): ${film.title}`);
+        skippedDup++;
+        continue;
+      }
       newFilms.push(converted);
       remember(converted);
 
@@ -375,11 +375,10 @@ async function main() {
       console.log(`Collection: ${collection.name}`);
       
       for (const film of collection.parts) {
-        const tmdbId = `tmdb${film.id}`;
         const year = film.release_date ? parseInt(film.release_date.split('-')[0]) : null;
 
-        // 系列补全不做质量门槛，以保证系列完整；但仍严格去重
-        if (isDuplicate(tmdbId, film.id, film.title, year)) {
+        // 系列补全同样遵守全站 6.5 分门槛，避免把低分续集带进库
+        if (isDuplicate(listFilm(film))) {
           skippedDup++;
           continue;
         }
@@ -388,10 +387,19 @@ async function main() {
           skippedUnreleased++;
           continue;
         }
+        if (!passesThreshold(film)) {
+          console.log(`Skip low-quality collection: ${film.title} (rating=${(Number(film.vote_average) || 0).toFixed(1)}, votes=${film.vote_count || 0})`);
+          skippedLow++;
+          continue;
+        }
         
         await new Promise(resolve => setTimeout(resolve, 100));
         const details = await getFilmDetails(film.id);
         const converted = convertTMDBFilm(film, details);
+        if (isDuplicate(converted)) {
+          skippedDup++;
+          continue;
+        }
         newFilms.push(converted);
         remember(converted);
         
@@ -405,7 +413,7 @@ async function main() {
   // Step 5: Save discovered films
   console.log(`\n=== Summary ===`);
   console.log(`Threshold: rating >= ${MIN_RATING}, votes >= ${MIN_VOTES}`);
-  console.log(`New-release threshold: rating >= ${NEW_MIN_RATING}, votes >= ${NEW_MIN_VOTES} (0 votes allowed), max ${NEW_MAX}`);
+  console.log(`New-release threshold: rating >= ${NEW_MIN_RATING}, votes >= ${NEW_MIN_VOTES}, max ${NEW_MAX}`);
   console.log(`New films discovered: ${newFilms.length}`);
   console.log(`Skipped (duplicate): ${skippedDup}`);
   console.log(`Skipped (low-quality): ${skippedLow}`);
@@ -423,6 +431,8 @@ async function main() {
     console.log('\nSaved to _tmdb_discovered.json');
     console.log('Run merge script to integrate into films-data.js');
   } else {
+    // 写稳定的空结果而不是保留上一轮旧数据，避免旧片被重复合并
+    fs.writeFileSync('_tmdb_discovered.json', JSON.stringify({count: 0, films: []}, null, 2));
     console.log('No new films to add.');
   }
 }

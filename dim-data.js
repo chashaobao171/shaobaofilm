@@ -1124,7 +1124,7 @@ window.CINE_DIM = {
     "1941"
    ],
    [
-    "The Godfather Part II",
+    "教父2",
     "1974"
    ],
    [
@@ -1264,7 +1264,7 @@ window.CINE_DIM = {
     "1982"
    ],
    [
-    "A Clockwork Orange",
+    "发条橙",
     "1971"
    ],
    [
@@ -1378,7 +1378,7 @@ window.CINE_DIM = {
     "2000"
    ],
    [
-    "There Will Be Blood",
+    "血色将至",
     "2007"
    ],
    [
@@ -1390,7 +1390,7 @@ window.CINE_DIM = {
     "2014"
    ],
    [
-    "Eternal Sunshine of the Spotless Mind",
+    "暖暖内含光",
     "2004"
    ],
    [
@@ -1402,7 +1402,7 @@ window.CINE_DIM = {
     "2000"
    ],
    [
-    "A Separation",
+    "一次别离",
     "2011"
    ],
    [
@@ -1418,7 +1418,7 @@ window.CINE_DIM = {
     "2007"
    ],
    [
-    "Children of Men",
+    "人类之子",
     "2006"
    ],
    [
@@ -1438,7 +1438,7 @@ window.CINE_DIM = {
     "2006"
    ],
    [
-    "The White Ribbon",
+    "白丝带",
     "2009"
    ],
    [
@@ -1486,7 +1486,7 @@ window.CINE_DIM = {
     "2003"
    ],
    [
-    "The Lives of Others",
+    "窃听风暴",
     "2006"
    ],
    [
@@ -1502,11 +1502,11 @@ window.CINE_DIM = {
     "2014"
    ],
    [
-    "Uncle Boonmee Who Can Recall His Past Lives",
+    "能召回前世的布米叔叔",
     "2010"
    ],
    [
-    "City of God",
+    "上帝之城",
     "2002"
    ],
    [
@@ -1578,12 +1578,8 @@ window.CINE_DIM = {
     "2005"
    ],
    [
-    "Syndromes and a Century",
+    "恋爱症候群",
     "2006"
-   ],
-   [
-    "Under the Skin",
-    "2013"
    ],
    [
     "无耻混蛋",
@@ -1602,7 +1598,7 @@ window.CINE_DIM = {
     "2009"
    ],
    [
-    "Spring, Summer, Fall, Winter... and Spring",
+    "春夏秋冬又一春",
     "2003"
    ],
    [
@@ -1670,10 +1666,6 @@ window.CINE_DIM = {
     "2015"
    ],
    [
-    "The Headless Woman",
-    "2008"
-   ],
-   [
     "钢琴家",
     "2002"
    ],
@@ -1720,7 +1712,7 @@ window.CINE_DIM = {
     "1941"
    ],
    [
-    "Tokyo Story",
+    "东京物语",
     "1953"
    ],
    [
@@ -1760,7 +1752,7 @@ window.CINE_DIM = {
     "1939"
    ],
    [
-    "Cléo from 5 to 7",
+    "五至七时的克莱奥",
     "1962"
    ],
    [
@@ -1788,7 +1780,7 @@ window.CINE_DIM = {
     "1954"
    ],
    [
-    "Late Spring",
+    "晚春",
     "1949"
    ],
    [
@@ -1844,7 +1836,7 @@ window.CINE_DIM = {
     "1934"
    ],
    [
-    "Pather Panchali",
+    "大地之歌",
     "1955"
    ],
    [
@@ -1856,7 +1848,7 @@ window.CINE_DIM = {
     "1931"
    ],
    [
-    "Breathless",
+    "精疲力尽",
     "1960"
    ],
    [
@@ -1868,7 +1860,7 @@ window.CINE_DIM = {
     "1959"
    ],
    [
-    "Bicycle Thieves",
+    "偷自行车的人",
     "1948"
    ],
    [
@@ -1876,7 +1868,7 @@ window.CINE_DIM = {
     "1950"
    ],
    [
-    "Stalker",
+    "潜行者",
     "1979"
    ],
    [
@@ -1888,7 +1880,7 @@ window.CINE_DIM = {
     "1959"
    ],
    [
-    "The Battle of Algiers",
+    "阿尔及尔之战",
     "1966"
    ],
    [
@@ -1934,10 +1926,6 @@ window.CINE_DIM = {
    [
     "Sans Soleil",
     "1983"
-   ],
-   [
-    "Daughters of the Dust",
-    "1991"
    ],
    [
     "甜蜜的生活",
@@ -1992,7 +1980,7 @@ window.CINE_DIM = {
     "1960"
    ],
    [
-    "My Neighbor Totoro",
+    "龙猫",
     "1988"
    ],
    [
@@ -2000,7 +1988,7 @@ window.CINE_DIM = {
     "1959"
    ],
    [
-    "Sansho the Bailiff",
+    "山椒大夫",
     "1954"
    ],
    [
@@ -2080,7 +2068,7 @@ window.CINE_DIM = {
     "1966"
    ],
    [
-    "Get Out",
+    "逃出绝命镇",
     "2017"
    ],
    [
@@ -2110,7 +2098,7 @@ window.CINE_DIM = {
     "1968"
    ],
    [
-    "Tokyo Story",
+    "东京物语",
     "1953"
    ],
    [
@@ -2154,7 +2142,7 @@ window.CINE_DIM = {
     "1976"
    ],
    [
-    "Bicycle Thieves",
+    "偷自行车的人",
     "1948"
    ],
    [
@@ -2214,7 +2202,7 @@ window.CINE_DIM = {
     "2001"
    ],
    [
-    "The Godfather Part II",
+    "教父2",
     "1974"
    ],
    [
@@ -2278,7 +2266,7 @@ window.CINE_DIM = {
     "1967"
    ],
    [
-    "Pather Panchali",
+    "大地之歌",
     "1955"
    ],
    [
@@ -2290,7 +2278,7 @@ window.CINE_DIM = {
     "1962"
    ],
    [
-    "Stalker",
+    "潜行者",
     "1979"
    ],
    [
@@ -2314,7 +2302,7 @@ window.CINE_DIM = {
     "1949"
    ],
    [
-    "Late Spring",
+    "晚春",
     "1949"
    ],
    [
@@ -2334,7 +2322,7 @@ window.CINE_DIM = {
     "1990"
    ],
    [
-    "The Battle of Algiers",
+    "阿尔及尔之战",
     "1966"
    ],
    [
@@ -2342,7 +2330,7 @@ window.CINE_DIM = {
     "1937"
    ],
    [
-    "Wild Strawberries",
+    "野草莓",
     "1957"
    ],
    [
@@ -2438,7 +2426,7 @@ window.CINE_DIM = {
     "1986"
    ],
    [
-    "Sansho the Bailiff",
+    "山椒大夫",
     "1954"
    ],
    [
@@ -2482,7 +2470,7 @@ window.CINE_DIM = {
     "1983"
    ],
    [
-    "Cléo from 5 to 7",
+    "五至七时的克莱奥",
     "1962"
    ],
    [
@@ -2514,11 +2502,11 @@ window.CINE_DIM = {
     "1924"
    ],
    [
-    "A Clockwork Orange",
+    "发条橙",
     "1971"
    ],
    [
-    "Ikiru",
+    "生之欲",
     "1952"
    ],
    [
@@ -2594,7 +2582,7 @@ window.CINE_DIM = {
     "1946"
    ],
    [
-    "Vivre Sa Vie",
+    "随心所欲",
     "1962"
    ],
    [
@@ -2646,7 +2634,7 @@ window.CINE_DIM = {
     "1922"
    ],
    [
-    "There Will Be Blood",
+    "血色将至",
     "2007"
    ],
    [
@@ -2710,7 +2698,7 @@ window.CINE_DIM = {
     "1994"
    ],
    [
-    "My Neighbor Totoro",
+    "龙猫",
     "1988"
    ],
    [
@@ -2746,7 +2734,7 @@ window.CINE_DIM = {
     "1974"
    ],
    [
-    "The Discreet Charm of the Bourgeoisie",
+    "资产阶级的审慎魅力",
     "1972"
    ],
    [
@@ -2790,7 +2778,7 @@ window.CINE_DIM = {
     "1954"
    ],
    [
-    "Ran",
+    "乱",
     "1985"
    ],
    [
@@ -2846,7 +2834,7 @@ window.CINE_DIM = {
     "1961"
    ],
    [
-    "Paisan",
+    "战火",
     "1946"
    ],
    [
@@ -2862,7 +2850,7 @@ window.CINE_DIM = {
     "1960"
    ],
    [
-    "Spring in a Small Town",
+    "小城之春",
     "1948"
    ],
    [
@@ -2890,7 +2878,7 @@ window.CINE_DIM = {
     "1982"
    ],
    [
-    "Vagabond",
+    "天涯沦落女",
     "1985"
    ],
    [
@@ -2906,7 +2894,7 @@ window.CINE_DIM = {
     "1971"
    ],
    [
-    "Wings of Desire",
+    "柏林苍穹下",
     "1987"
    ],
    [
@@ -2922,16 +2910,12 @@ window.CINE_DIM = {
     "1996"
    ],
    [
-    "Solaris",
+    "飞向太空",
     "1972"
    ],
    [
     "The Quiet Man",
     "1952"
-   ],
-   [
-    "Wavelength",
-    "1967"
    ],
    [
     "Brazil",
@@ -2950,7 +2934,7 @@ window.CINE_DIM = {
     "1952"
    ],
    [
-    "Where Is The Friend's House?",
+    "何处是我朋友的家",
     "1987"
    ],
    [
@@ -2962,7 +2946,7 @@ window.CINE_DIM = {
     "1998"
    ],
    [
-    "Eternal Sunshine of the Spotless Mind",
+    "暖暖内含光",
     "2004"
    ],
    [
@@ -2970,7 +2954,7 @@ window.CINE_DIM = {
     "1946"
    ],
    [
-    "The Life of Oharu",
+    "西鹤一代女",
     "1952"
    ],
    [
@@ -3010,7 +2994,7 @@ window.CINE_DIM = {
     "1963"
    ],
    [
-    "Germany, Year Zero",
+    "德意志零年",
     "1948"
    ],
    [
@@ -3058,7 +3042,7 @@ window.CINE_DIM = {
     "2005"
    ],
    [
-    "An Autumn Afternoon",
+    "秋刀鱼之味",
     "1962"
    ],
    [
@@ -3082,19 +3066,15 @@ window.CINE_DIM = {
     "1998"
    ],
    [
-    "Cinema Paradiso",
+    "天堂电影院",
     "1988"
-   ],
-   [
-    "Daughters of the Dust",
-    "1991"
    ],
    [
     "Belle de Jour",
     "1967"
    ],
    [
-    "The Green Ray",
+    "绿光",
     "1986"
    ],
    [
@@ -3110,11 +3090,11 @@ window.CINE_DIM = {
     "1996"
    ],
    [
-    "Diary of a Country Priest",
+    "乡村牧师日记",
     "1951"
    ],
    [
-    "Uncle Boonmee Who Can Recall His Past Lives",
+    "能召回前世的布米叔叔",
     "2010"
    ],
    [
@@ -3162,7 +3142,7 @@ window.CINE_DIM = {
     "1943"
    ],
    [
-    "My Night at Maud's",
+    "慕德家一夜",
     "1969"
    ],
    [
@@ -3198,27 +3178,19 @@ window.CINE_DIM = {
     "1929"
    ],
    [
-    "India Song",
-    "1975"
-   ],
-   [
-    "Army of Shadows",
+    "影子部队",
     "1969"
    ],
    [
-    "Throne of Blood",
+    "蜘蛛巢城",
     "1957"
-   ],
-   [
-    "2 or 3 Things I Know About Her",
-    "1967"
    ],
    [
     "深锁春光一院愁",
     "1955"
    ],
    [
-    "The Sacrifice",
+    "牺牲",
     "1986"
    ],
    [
@@ -3226,15 +3198,15 @@ window.CINE_DIM = {
     "1972"
    ],
    [
-    "All About My Mother",
+    "关于我母亲的一切",
     "1999"
    ],
    [
-    "Three Colors: Red",
+    "蓝白红三部曲之红",
     "1994"
    ],
    [
-    "City of God",
+    "上帝之城",
     "2002"
    ],
    [
@@ -3254,7 +3226,7 @@ window.CINE_DIM = {
     "1988"
    ],
    [
-    "Happy Together",
+    "春光乍泄",
     "1997"
    ],
    [
@@ -3282,7 +3254,7 @@ window.CINE_DIM = {
     "1953"
    ],
    [
-    "A Separation",
+    "一次别离",
     "2011"
    ],
    [
@@ -3386,7 +3358,7 @@ window.CINE_DIM = {
     "1921"
    ],
    [
-    "The Young Girls of Rochefort",
+    "柳媚花娇",
     "1967"
    ],
    [
@@ -3410,7 +3382,7 @@ window.CINE_DIM = {
     "1958"
    ],
    [
-    "Get Out",
+    "逃出绝命镇",
     "2017"
    ],
    [
@@ -3426,7 +3398,7 @@ window.CINE_DIM = {
     "1995"
    ],
    [
-    "The Tree of Wooden Clogs",
+    "木屐树",
     "1978"
    ],
    [
@@ -3462,11 +3434,11 @@ window.CINE_DIM = {
     "1957"
    ],
    [
-    "A Touch of Zen",
+    "侠女",
     "1970"
    ],
    [
-    "The Puppetmaster",
+    "戏梦人生",
     "1993"
    ],
    [
@@ -3522,7 +3494,7 @@ window.CINE_DIM = {
     "1976"
    ],
    [
-    "Yojimbo",
+    "用心棒",
     "1961"
    ],
    [
@@ -3542,7 +3514,7 @@ window.CINE_DIM = {
     "1984"
    ],
    [
-    "The White Ribbon",
+    "白丝带",
     "2009"
    ],
    [
@@ -3578,10 +3550,6 @@ window.CINE_DIM = {
     "2003"
    ],
    [
-    "Under the Skin",
-    "2013"
-   ],
-   [
     "Tristana",
     "1970"
    ],
@@ -3598,7 +3566,7 @@ window.CINE_DIM = {
     "1958"
    ],
    [
-    "Day for Night",
+    "日以作夜",
     "1973"
    ],
    [
@@ -3634,12 +3602,8 @@ window.CINE_DIM = {
     "1960"
    ],
    [
-    "The Tenant",
+    "怪房客",
     "1976"
-   ],
-   [
-    "The Birth of a Nation",
-    "1915"
    ],
    [
     "活死人黎明",
@@ -3648,10 +3612,6 @@ window.CINE_DIM = {
    [
     "Crimes and Misdemeanors",
     "1989"
-   ],
-   [
-    "The Headless Woman",
-    "2008"
    ],
    [
     "阴风阵阵",
@@ -3726,10 +3686,6 @@ window.CINE_DIM = {
     "1990"
    ],
    [
-    "Chelsea Girls",
-    "1966"
-   ],
-   [
     "Bride of Frankenstein",
     "1935"
    ],
@@ -3746,7 +3702,7 @@ window.CINE_DIM = {
     "1990"
    ],
    [
-    "Possession",
+    "着魔",
     "1981"
    ],
    [
@@ -3802,15 +3758,11 @@ window.CINE_DIM = {
     "1994"
    ],
    [
-    "Listen to Britain",
-    "1942"
-   ],
-   [
-    "Songs from the Second Floor",
+    "二楼传来的歌声",
     "2000"
    ],
    [
-    "Ivan's Childhood",
+    "伊万的童年",
     "1962"
    ],
    [
@@ -3838,7 +3790,7 @@ window.CINE_DIM = {
     "1928"
    ],
    [
-    "Syndromes and a Century",
+    "恋爱症候群",
     "2006"
    ],
    [
@@ -3850,7 +3802,7 @@ window.CINE_DIM = {
     "1998"
    ],
    [
-    "Flowers of Shanghai",
+    "海上花",
     "1998"
    ],
    [
@@ -3874,7 +3826,7 @@ window.CINE_DIM = {
     "1983"
    ],
    [
-    "Dersu Uzala",
+    "德尔苏·乌扎拉",
     "1975"
    ],
    [
@@ -3898,12 +3850,12 @@ window.CINE_DIM = {
     "1987"
    ],
    [
-    "Shoot the Piano Player",
+    "射杀钢琴师",
     "1960"
    ],
    [
-    "Platform",
-    "2001"
+    "站台",
+    "2000"
    ],
    [
     "Once Upon a Time in Anatolia",
@@ -3978,10 +3930,6 @@ window.CINE_DIM = {
     "1988"
    ],
    [
-    "By the Bluest of Seas",
-    "1936"
-   ],
-   [
     "Zama",
     "2017"
    ],
@@ -3990,15 +3938,15 @@ window.CINE_DIM = {
     "1996"
    ],
    [
-    "Children of Men",
+    "人类之子",
     "2006"
    ],
    [
-    "Reservoir Dogs",
+    "落水狗",
     "1992"
    ],
    [
-    "Raise the Red Lantern",
+    "大红灯笼高高挂",
     "1991"
    ],
    [
@@ -4006,7 +3954,7 @@ window.CINE_DIM = {
     "1961"
    ],
    [
-    "The Lives of Others",
+    "窃听风暴",
     "2006"
    ],
    [
@@ -4054,7 +4002,7 @@ window.CINE_DIM = {
     "1951"
    ],
    [
-    "Princess Mononoke",
+    "幽灵公主",
     "1997"
    ],
    [
@@ -4182,7 +4130,7 @@ window.CINE_DIM = {
     "1938"
    ],
    [
-    "The Wind Will Carry Us",
+    "随风而逝",
     "1999"
    ],
    [
@@ -4214,7 +4162,7 @@ window.CINE_DIM = {
     "2012"
    ],
    [
-    "Aparajito",
+    "大河之歌",
     "1956"
    ],
    [
@@ -4238,7 +4186,7 @@ window.CINE_DIM = {
     "1984"
    ],
    [
-    "Russian Ark",
+    "俄罗斯方舟",
     "2002"
    ],
    [
@@ -4318,7 +4266,7 @@ window.CINE_DIM = {
     "1995"
    ],
    [
-    "Kagemusha",
+    "影武者",
     "1980"
    ],
    [
@@ -4338,7 +4286,7 @@ window.CINE_DIM = {
     "1972"
    ],
    [
-    "That Obscure Object of Desire",
+    "朦胧的欲望",
     "1977"
    ],
    [
@@ -4362,7 +4310,7 @@ window.CINE_DIM = {
     "1989"
    ],
    [
-    "Yellow Earth",
+    "黄土地",
     "1984"
    ],
    [
@@ -4586,16 +4534,8 @@ window.CINE_DIM = {
     "2009"
    ],
    [
-    "各自逃生",
-    "1980"
-   ],
-   [
     "年少轻狂",
     "1993"
-   ],
-   [
-    "新浪潮",
-    "1990"
    ],
    [
     "红胡子",
@@ -4718,10 +4658,6 @@ window.CINE_DIM = {
     "1985"
    ],
    [
-    "受难记",
-    "1982"
-   ],
-   [
     "奇异小子",
     "1997"
    ],
@@ -4770,7 +4706,7 @@ window.CINE_DIM = {
     "2012"
    ],
    [
-    "Deep Red",
+    "夜深血红",
     "1975"
    ],
    [
@@ -4924,7 +4860,7 @@ window.CINE_DIM = {
     "1990"
    ],
    [
-    "Spring in a Small Town",
+    "小城之春",
     "1948"
    ],
    [
@@ -5021,7 +4957,7 @@ window.CINE_DIM = {
    ],
    [
     "小武",
-    "1997"
+    "1998"
    ],
    [
     "倩女幽魂",
@@ -5259,7 +5195,7 @@ window.CINE_DIM = {
    ],
    [
     "红猪",
-    "1992"
+    "2023"
    ]
   ],
   "迪士尼动画": [
@@ -5442,10 +5378,6 @@ window.CINE_DIM = {
    [
     "米尔克",
     "2008"
-   ],
-   [
-    "汉娜",
-    "2011"
    ]
   ],
   "东宝": [
@@ -5540,7 +5472,7 @@ window.CINE_DIM = {
     "2012"
    ],
    [
-    "疯狂的麦克斯4",
+    "疯狂的麦克斯4：狂暴之路",
     "2015"
    ],
    [

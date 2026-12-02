@@ -941,7 +941,7 @@ img.ld{opacity:1}
 
 <footer class="ftr">
   <div class="wrap ftr-in">
-    <svg class="lgm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px;color:var(--brand);display:inline-block;vertical-align:-4px;margin-right:7px"><path d="M9.6 2.0 C 8.7 2.9, 8.7 3.7, 9.6 4.6 C 10.5 5.5, 10.5 6.3, 9.6 7.2" stroke-width="1.15"/><path d="M14.4 2.0 C 15.3 2.9, 15.3 3.7, 14.4 4.6 C 13.5 5.5, 13.5 6.3, 14.4 7.2" stroke-width="1.15"/><path d="M4.6 15.4 C 4.6 11.6, 7.9 9.0, 12 9.0 C 16.1 9.0, 19.4 11.6, 19.4 15.4 C 19.4 18.6, 16.1 20.6, 12 20.6 C 7.9 20.6, 4.6 18.6, 4.6 15.4 Z"/><path d="M10.3 9.9 C 10.6 8.2, 13.4 8.2, 13.7 9.9"/><path d="M12 9.4 V 12.4"/><path d="M11.2 9.8 C 10.3 10.7, 9.5 11.6, 8.9 12.6"/><path d="M12.8 9.8 C 13.7 10.7, 14.5 11.6, 15.1 12.6"/></svg><b>烧包影视 shaofilm</b> · 影片资料与海报来自豆瓣公开页面与 wmdb.tv 公开接口，仅供个人浏览与学习，版权归各权利人所有。评分以豆瓣公开数据为参照，仅挑选6.0以上评分电影供排序参考
+    <svg class="lgm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px;color:var(--brand);display:inline-block;vertical-align:-4px;margin-right:7px"><path d="M9.6 2.0 C 8.7 2.9, 8.7 3.7, 9.6 4.6 C 10.5 5.5, 10.5 6.3, 9.6 7.2" stroke-width="1.15"/><path d="M14.4 2.0 C 15.3 2.9, 15.3 3.7, 14.4 4.6 C 13.5 5.5, 13.5 6.3, 14.4 7.2" stroke-width="1.15"/><path d="M4.6 15.4 C 4.6 11.6, 7.9 9.0, 12 9.0 C 16.1 9.0, 19.4 11.6, 19.4 15.4 C 19.4 18.6, 16.1 20.6, 12 20.6 C 7.9 20.6, 4.6 18.6, 4.6 15.4 Z"/><path d="M10.3 9.9 C 10.6 8.2, 13.4 8.2, 13.7 9.9"/><path d="M12 9.4 V 12.4"/><path d="M11.2 9.8 C 10.3 10.7, 9.5 11.6, 8.9 12.6"/><path d="M12.8 9.8 C 13.7 10.7, 14.5 11.6, 15.1 12.6"/></svg><b>烧包影视 shaofilm</b> · 影片资料与海报来自豆瓣公开页面与 wmdb.tv 公开接口，仅供个人浏览与学习，版权归各权利人所有。评分以豆瓣公开数据为参照，仅挑选6.5以上评分电影供排序参考
   </div>
 </footer>
 
@@ -1264,7 +1264,7 @@ img.ld{opacity:1}
       if(!sset||!sset[f.t+"|"+String(f.y)])return false;
     }
     if(state.q){
-      var hay=(f.t+" "+(f.e||"")+" "+(f.d||"")+" "+(f.c||"")+" "+(f.g||[]).join(" ")+" "+(f.y||"")+" "+(f.acts||"")).toLowerCase();
+      var hay=(f.t+" "+(f.e||"")+" "+(f.aka||[]).join(" ")+" "+(f.d||"")+" "+(f.c||"")+" "+(f.g||[]).join(" ")+" "+(f.y||"")+" "+(f.acts||"")).toLowerCase();
       if(hay.indexOf(state.q)<0)return false;
     }
     return true;

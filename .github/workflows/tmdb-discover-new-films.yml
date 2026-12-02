@@ -21,17 +21,19 @@ jobs:
       - name: Discover new films
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          # 热门/趋势门槛（评分 / 评价人数），可按需调整
-          TMDB_MIN_RATING: '7.0'
+          # 全站入库门槛：评分必须 ≥ 6.5
+          TMDB_MIN_RATING: '6.5'
           TMDB_MIN_VOTES: '100'
-          # 院线新片通道门槛：刚上映票数少，允许 0 票，只看较低评分线
-          TMDB_NEW_MIN_RATING: '5.0'
+          # 院线新片通道：票数可放宽，但评分仍须 ≥ 6.5
+          TMDB_NEW_MIN_RATING: '6.5'
           TMDB_NEW_MIN_VOTES: '0'
           TMDB_NEW_MAX: '20'
         run: node tools/_tmdb_discover.js
 
       - name: Discover Douban hot/new/classic films
         env:
+          # 全站入库门槛：评分必须 ≥ 6.5
+          DOUBAN_MIN_RATING: '6.5'
           # 热门/最新榜之外，按豆瓣高分榜补齐经典老片，单次最多补 30 部
           DOUBAN_TOP_PAGES: '5'
           DOUBAN_TOP_MAX: '30'
