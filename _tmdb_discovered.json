@@ -1,4 +1,253 @@
 {
-  "count": 0,
-  "films": []
+  "timestamp": "2026-12-07T10:51:34.874Z",
+  "count": 6,
+  "films": [
+    {
+      "t": "丢失的圣诞礼物",
+      "y": 2026,
+      "d": "亚当·尚克曼",
+      "r": 6.6,
+      "c": "",
+      "dur": 114,
+      "g": [
+        "家庭",
+        "喜剧",
+        "动作",
+        "奇幻"
+      ],
+      "s": "圣诞老人的标志性红色礼物袋遭一名心怀怨恨的精灵盗走，圣诞节岌岌可危。为了追回礼物袋，圣诞老人找来一名身处淘气名单上的窃贼，后者集结一群身怀绝技的罪犯，在精灵和驯鹿的帮助下，策划一场意想不到的劫案。",
+      "acts": "艾伦·瑞奇森 / 阿诺德·施瓦辛格 / 奥卡菲娜",
+      "p": "https://image.tmdb.org/t/p/w500/f3NfaHrYoLlPpMMIoI5DkPdtkhY.jpg",
+      "id": "tmdb1137888",
+      "votes": 229,
+      "e": "The Man with the Bag",
+      "rd": "2026-12-02",
+      "tmdbId": 1137888,
+      "doubanId": null,
+      "keywords": [
+        "winter",
+        "holiday",
+        "santa claus",
+        "saving christmas",
+        "heist",
+        "theft",
+        "christmas",
+        "frustrated",
+        "elf"
+      ],
+      "collection": null,
+      "source": "tmdb",
+      "links": {
+        "primary": "https://www.themoviedb.org/movie/1137888",
+        "secondary": "https://search.douban.com/movie/subject_search?search_text=%E4%B8%A2%E5%A4%B1%E7%9A%84%E5%9C%A3%E8%AF%9E%E7%A4%BC%E7%89%A9"
+      }
+    },
+    {
+      "t": "希望",
+      "y": 2026,
+      "d": "罗泓轸",
+      "r": 7,
+      "c": "",
+      "dur": 157,
+      "g": [
+        "科幻",
+        "悬疑",
+        "动作"
+      ],
+      "s": "支援人员前往扑救山火，通讯也随之中断。湖浦派出所所长范锡与警员成爱奋力保护村中老人，而进入山中追踪怪物的成基等人反遭猎杀。由无知引发的灾难逐渐演变为一场席卷宇宙的悲剧.",
+      "acts": "黄政民 / 赵寅成 / 郑好娟",
+      "p": "https://image.tmdb.org/t/p/w500/jSf41YqESYjA79y4DorTfgNp4Zm.jpg",
+      "id": "tmdb1058424",
+      "votes": 914,
+      "e": "호프",
+      "rd": "2026-07-15",
+      "tmdbId": 1058424,
+      "doubanId": null,
+      "keywords": [
+        "supernatural",
+        "horse",
+        "shootout",
+        "police officer",
+        "duringcreditsstinger",
+        "hunted",
+        "police shootout",
+        "remote village",
+        "aliens",
+        "20th century",
+        "horror",
+        "fight for survival",
+        "chasing",
+        "unknown entity",
+        "dinosaurs"
+      ],
+      "collection": null,
+      "source": "tmdb",
+      "links": {
+        "primary": "https://www.themoviedb.org/movie/1058424",
+        "secondary": "https://search.douban.com/movie/subject_search?search_text=%E5%B8%8C%E6%9C%9B"
+      }
+    },
+    {
+      "t": "编个丈夫",
+      "y": 2026,
+      "d": "Eleanor Wilson",
+      "r": 7.6,
+      "c": "",
+      "dur": 105,
+      "g": [
+        "爱情",
+        "奇幻",
+        "喜剧"
+      ],
+      "s": "海边小镇里有一个身上散发臭味的打渔女，饱受狭隘的邻居嘲讽，而她为自己找了个柳条做成的丈夫。这段离经叛道的爱情在保守的小镇里引起了怒火、嫉妒和轩然大波。",
+      "acts": "奥利维娅·科尔曼 / 亚历山大·斯卡斯加德 / 彼特·丁拉基",
+      "p": "https://image.tmdb.org/t/p/w500/2cmkk84vXmcQWtjAurvHuvgD53Z.jpg",
+      "id": "tmdb1195803",
+      "votes": 139,
+      "e": "Wicker",
+      "rd": "2026-10-21",
+      "tmdbId": 1195803,
+      "doubanId": null,
+      "keywords": [
+        "jealousy",
+        "based on novel or book",
+        "village",
+        "romcom",
+        "loneliness",
+        "based on short story",
+        "ostracism",
+        "feudality",
+        "interspecies romance",
+        "satirical",
+        "single woman",
+        "social scandal",
+        "complex",
+        "desperate woman",
+        "cautionary",
+        "seeking love",
+        "wicker man",
+        "unconventional love",
+        "absurd",
+        "hilarious",
+        "romantic fantasy",
+        "fisherwoman",
+        "romantic",
+        "bold",
+        "informative"
+      ],
+      "collection": null,
+      "source": "tmdb",
+      "links": {
+        "primary": "https://www.themoviedb.org/movie/1195803",
+        "secondary": "https://search.douban.com/movie/subject_search?search_text=%E7%BC%96%E4%B8%AA%E4%B8%88%E5%A4%AB"
+      }
+    },
+    {
+      "t": "目击者约瑟芬",
+      "y": 2026,
+      "d": "贝丝·德阿拉霍",
+      "r": 8.6,
+      "c": "",
+      "dur": 119,
+      "g": [
+        "剧情",
+        "犯罪"
+      ],
+      "s": "8岁的约瑟芬在公园目睹了一场残酷的意外事件，这场经历彻底改变了她的童年，恐惧与焦虑从此如影随形。父亲与母亲拼尽全力守护女儿，却束手无策。一道残酷的两难摆在全家面前：想要将施暴者绳之以法，就必须让年幼的她站上法庭 作证。",
+      "acts": "Mason Reeves / 查宁·塔图姆 / 嘉玛·陈",
+      "p": "https://image.tmdb.org/t/p/w500/alBLQvssdxxhdQaghXVG6EhWRi5.jpg",
+      "id": "tmdb1299329",
+      "votes": 13,
+      "e": "Josephine",
+      "rd": "2026-12-04",
+      "tmdbId": 1299329,
+      "doubanId": null,
+      "keywords": [
+        "rape",
+        "sexual abuse",
+        "san francisco, california",
+        "trauma",
+        "family relationships",
+        "sexual violence",
+        "woman director",
+        "crime witness",
+        "father daughter relationship",
+        "mother daughter relationship",
+        "psychological",
+        "psychological drama",
+        "golden gate park",
+        "child trauma",
+        "parental struggle"
+      ],
+      "collection": null,
+      "source": "tmdb",
+      "links": {
+        "primary": "https://www.themoviedb.org/movie/1299329",
+        "secondary": "https://search.douban.com/movie/subject_search?search_text=%E7%9B%AE%E5%87%BB%E8%80%85%E7%BA%A6%E7%91%9F%E8%8A%AC"
+      }
+    },
+    {
+      "t": "海上钢琴师",
+      "y": 2019,
+      "d": "朱塞佩·托纳多雷",
+      "r": 8.2,
+      "c": "",
+      "dur": 170,
+      "g": [
+        "剧情",
+        "音乐"
+      ],
+      "s": "1900年，一个被遗弃的婴儿出现在往返欧美的弗吉尼亚号上，被船上的锅炉工丹尼收养，并以新世纪的年份取名为“1900”。丹尼意外去世后，1900继续在船上长大，并逐渐展现出无师自通的惊人钢琴天赋，成为弗吉尼亚号上的钢琴师。他的演奏吸引着来自世界各地的乘客，也让他与小号手麦克斯结下深厚友谊。然而无论船只多少次靠岸，1900始终没有真正踏上陆地，对他而言，这艘船和八十八个琴键就是自己熟悉的整个世界。直到一次偶然的邂逅，让从未离开过大海的他第一次认真考虑走下弗吉尼亚号，面对那个没有边界的陌生世界……",
+      "acts": "蒂姆·罗斯 / 普路特·泰勒·文斯 / 梅兰尼·蒂埃里",
+      "p": "https://image.tmdb.org/t/p/w500/bXk1kSDSiVPj06LtpESZK7C8HsL.jpg",
+      "id": "tmdb10376",
+      "votes": 2537,
+      "e": "La leggenda del pianista sull'oceano",
+      "rd": "2019-11-09",
+      "tmdbId": 10376,
+      "doubanId": null,
+      "keywords": [
+        "ship",
+        "ocean",
+        "musical",
+        "ocean liner",
+        "child prodigy",
+        "pianist",
+        "foundling"
+      ],
+      "collection": null,
+      "source": "tmdb",
+      "links": {
+        "primary": "https://www.themoviedb.org/movie/10376",
+        "secondary": "https://search.douban.com/movie/subject_search?search_text=%E6%B5%B7%E4%B8%8A%E9%92%A2%E7%90%B4%E5%B8%88"
+      }
+    },
+    {
+      "t": "指尖谋杀",
+      "y": 2026,
+      "d": "郭容非",
+      "r": 6.5,
+      "c": "",
+      "dur": 98,
+      "g": [
+        "剧情"
+      ],
+      "s": "　　一次随手敲击，正在无声吞噬每个人。 　　一段被篡改的影像流传开来，铺天盖地的流言将当事人陈云舒（周依然 饰）推向社会性死亡，无差别围猎不断发酵。始料未及的突发事件层层叠加，反转频出，未婚夫王铮（梁靖康 饰）、检察官丁凡（周放 饰）、好友俞蓉（曾梦雪 饰）等等，越来越多的人被卷入，事态向着更加扑朔迷离的方向发展。受害者、加害者、旁观者、被牵连者，人人都拿着一把“指尖刀”，人人又都被“指尖刀”捅伤。是谁隐匿在黑暗中操控着这一切？真相又是什么？",
+      "acts": "周依然 / 梁靖康 / 周放",
+      "p": "https://image.tmdb.org/t/p/w500/ddIQCbb4NnEQ9HsVuokYgRqmH4T.jpg",
+      "id": "tmdb1650345",
+      "votes": 2,
+      "e": "指尖谋杀",
+      "rd": "2026-11-28",
+      "tmdbId": 1650345,
+      "doubanId": null,
+      "keywords": [],
+      "collection": null,
+      "source": "tmdb",
+      "links": {
+        "primary": "https://www.themoviedb.org/movie/1650345",
+        "secondary": "https://search.douban.com/movie/subject_search?search_text=%E6%8C%87%E5%B0%96%E8%B0%8B%E6%9D%80"
+      }
+    }
+  ]
 }
